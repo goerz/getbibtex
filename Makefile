@@ -10,21 +10,17 @@
 
 # Python version for the development environment. Override on the command line,
 # e.g. `make PYTHON=3.11 test`. uv downloads the interpreter if it is missing.
-PYTHON ?= 3.12
+# If unset, uv picks the highest Python compatible with requires-python.
+ifdef PYTHON
+  PYTHON_ARG := --python $(PYTHON)
+endif
 
 # Dependency resolution strategy. Use `make RESOLUTION=lowest-direct test` to
 # verify the project against the lowest declared dependency versions.
 RESOLUTION ?= highest
 
-# Each Python version gets its own environment so that switching PYTHON does not
-# force a re-sync. `make distclean` removes the whole .venv tree.
-export UV_PROJECT_ENVIRONMENT := .venv/py$(PYTHON)
-
 # All development tooling lives in dependency groups (see pyproject.toml).
-# `uv run` transparently creates and syncs the environment before running, and
-# installs this project *editable*, so every target below picks up uncommitted
-# source changes immediately, with no rebuild or reinstall step.
-UV := uv run --python $(PYTHON) --resolution $(RESOLUTION) --all-groups
+UV := uv run $(PYTHON_ARG) --resolution $(RESOLUTION) --all-groups
 
 # Files checked by the test suite (modules and doctests in prose files).
 TESTS ?= src tests README.md CONTRIBUTING.md
@@ -36,7 +32,7 @@ help:  ## Show this help
 	@grep -E '^([a-zA-Z0-9_-]+):.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "%-20s %s\n", $$1, $$2}'
 
 develop:  ## Create or sync the development environment
-	uv sync --python $(PYTHON) --resolution $(RESOLUTION) --all-groups
+	uv sync $(PYTHON_ARG) --resolution $(RESOLUTION) --all-groups
 
 test:  ## Run the test suite
 	$(UV) pytest -v --durations=10 -x -s $(TESTS)
@@ -83,5 +79,5 @@ clean:  ## Remove build, test, and coverage artifacts
 	rm -rf .pytest_cache .coverage coverage.xml htmlcov .mypy_cache .ruff_cache
 	find . -type d -name __pycache__ -exec rm -rf {} +
 
-distclean: clean  ## Remove all generated files, including the .venv environments
+distclean: clean  ## Remove all generated files, including the .venv environment
 	rm -rf .venv uv.lock .tox
