@@ -15,7 +15,7 @@ jobs:
     name: Current Python (latest dependencies)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # Let GitHub pick the latest stable Python rather than pinning a version,
       # so CI starts exercising new releases as soon as they ship.
@@ -49,7 +49,7 @@ jobs:
     name: Oldest Python (lowest dependencies)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # setup-uv only publishes exact version tags (no moving major tag);
       # Dependabot keeps this pin current.
