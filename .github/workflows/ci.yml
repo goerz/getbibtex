@@ -15,7 +15,7 @@ jobs:
     name: Current Python (latest dependencies)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # Let GitHub pick the latest stable Python rather than pinning a version,
       # so CI starts exercising new releases as soon as they ship.
@@ -26,7 +26,7 @@ jobs:
 
       # setup-uv only publishes exact version tags (no moving major tag);
       # Dependabot keeps this pin current.
-      - uses: astral-sh/setup-uv@v8.2.0
+      - uses: astral-sh/setup-uv@v8.3.2
 
       - name: Run tests with coverage
         # Reuse the interpreter installed above instead of a uv-managed download.
@@ -49,11 +49,11 @@ jobs:
     name: Oldest Python (lowest dependencies)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # setup-uv only publishes exact version tags (no moving major tag);
       # Dependabot keeps this pin current.
-      - uses: astral-sh/setup-uv@v8.2.0
+      - uses: astral-sh/setup-uv@v8.3.2
 
       # Python 3.10 is the project's declared minimum (requires-python in
       # pyproject.toml); pin it deliberately and let uv download it. The
