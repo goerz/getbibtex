@@ -26,7 +26,7 @@ jobs:
 
       # setup-uv only publishes exact version tags (no moving major tag);
       # Dependabot keeps this pin current.
-      - uses: astral-sh/setup-uv@v9.0.0
+      - uses: astral-sh/setup-uv@v10.0.0
 
       - name: Run tests with coverage
         # Reuse the interpreter installed above instead of a uv-managed download.
@@ -53,7 +53,7 @@ jobs:
 
       # setup-uv only publishes exact version tags (no moving major tag);
       # Dependabot keeps this pin current.
-      - uses: astral-sh/setup-uv@v9.0.0
+      - uses: astral-sh/setup-uv@v10.0.0
 
       # Python 3.10 is the project's declared minimum (requires-python in
       # pyproject.toml); pin it deliberately and let uv download it. The
